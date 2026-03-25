@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +20,26 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <header className="main-header">
+          <div className="logo">
+            <Link href="/" style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>MY_APP</Link>
+          </div>
+          <nav className="nav-links">
+            <Link href="/">Home</Link>
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/services">services</Link>
+            <Link href="/blog">Blog</Link>
+          </nav>
+        </header>
+        <main className="main-content">
+          {children}
+        </main>
+        <footer className="main-footer">
+          <p>© {new Date().getFullYear()} Ezzaldeen Albitar. All rights reserved.</p>
+        </footer>
+      </body>
     </html>
   );
 }
